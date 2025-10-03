@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.exe binary
+*.bin binary
+
+go.mod  text
+go.sum  text
+*.go text diff=golang

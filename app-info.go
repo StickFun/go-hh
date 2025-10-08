@@ -33,15 +33,7 @@ type UserInfo struct {
 }
 
 func (c *Client) GetUserInfo(ctx context.Context) (*UserInfo, error) {
-	req, reqErr := c.RequestFactory.NewRequest(ctx, http.MethodGet, BaseUrl, GetUserInfoEndpoint, nil)
-	if reqErr != nil {
-		return nil, reqErr
-	}
-
-	req.Header.Add("User-Agent", c.UserAgent)
-	req.Header.Add("Authorization", c.AccessToken)
-
-	resp, respErr := c.HTTPClient.Do(req)
+	resp, respErr := c.doRequest(ctx, http.MethodGet, EndpointMe, nil)
 	if respErr != nil {
 		return nil, respErr
 	}

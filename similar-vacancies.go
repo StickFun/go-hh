@@ -42,18 +42,10 @@ type SimilarVacancies struct {
 }
 
 func (c *Client) GetSimilarVacancies(ctx context.Context, resumeID string) (*SimilarVacancies, error) {
-	endpoint := fmt.Sprintf(GetSimilarVacancies, resumeID)
-	req, reqErr := c.RequestFactory.NewRequest(ctx, http.MethodGet, BaseUrl, endpoint, nil)
-	if reqErr != nil {
-		return nil, reqErr
-	}
-
-	req.Header.Add("User-Agent", c.UserAgent)
-	req.Header.Add("Authorization", c.AccessToken)
-
-	resp, respErr := c.HTTPClient.Do(req)
-	if respErr != nil {
-		return nil, respErr
+	endpoint := fmt.Sprintf(EndpointResumeSimilarVacancies, resumeID)
+	resp, err := c.doRequest(ctx, http.MethodGet, endpoint, nil)
+	if err != nil {
+		return nil, err
 	}
 
 	if !utils.IsSuccessfulStatusCode(resp.StatusCode) {

@@ -8,16 +8,19 @@ import (
 type HHClient interface {
 	GetUserInfo(ctx context.Context) (*UserInfo, error)
 	GetResumeViewInfo(ctx context.Context) (*ResumeViewInfo, error)
+	GetResumeStatus(ctx context.Context, resumeID string) (*ResumeStatus, error)
+	PublishResume(ctx context.Context, resumeID string) error
 	GetSimilarVacancies(ctx context.Context, resumeID string) (*SimilarVacancies, error)
 	PostNegotiations(ctx context.Context, message, resumeID, vacancyID string) (*Negotiation, error)
+	GetDictionaries(ctx context.Context) (*DictionariesResponse, error)
 }
 
-type HTTPDoer interface {
+type Doer interface {
 	Do(req *http.Request) (*http.Response, error)
 }
 
 type Client struct {
-	HTTPClient     HTTPDoer
+	HTTPDoer       Doer
 	RequestFactory RequestFactory
 	AccessToken    string
 	UserAgent      string
@@ -27,7 +30,7 @@ type ClientOption func(*Client)
 
 func NewClient(opts ...ClientOption) HHClient {
 	client := &Client{
-		HTTPClient:     &http.Client{},
+		HTTPDoer:       &http.Client{},
 		RequestFactory: &requestFactory{},
 		AccessToken:    "",
 	}

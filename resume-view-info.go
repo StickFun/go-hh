@@ -26,17 +26,9 @@ type ResumeViewInfo struct {
 }
 
 func (c *Client) GetResumeViewInfo(ctx context.Context) (*ResumeViewInfo, error) {
-	req, reqErr := c.RequestFactory.NewRequest(ctx, http.MethodGet, BaseUrl, GetResumesMine, nil)
-	if reqErr != nil {
-		return nil, reqErr
-	}
-
-	req.Header.Add("User-Agent", c.UserAgent)
-	req.Header.Add("Authorization", c.AccessToken)
-
-	resp, respErr := c.HTTPClient.Do(req)
-	if respErr != nil {
-		return nil, respErr
+	resp, err := c.doRequest(ctx, http.MethodGet, EndpointResumesMine, nil)
+	if err != nil {
+		return nil, err
 	}
 
 	defer resp.Body.Close()
@@ -47,9 +39,9 @@ func (c *Client) GetResumeViewInfo(ctx context.Context) (*ResumeViewInfo, error)
 	}
 
 	var resumeViewInfo ResumeViewInfo
-	decodeErr := json.NewDecoder(resp.Body).Decode(&resumeViewInfo)
-	if decodeErr != nil {
-		return nil, decodeErr
+	err = json.NewDecoder(resp.Body).Decode(&resumeViewInfo)
+	if err != nil {
+		return nil, err
 	}
 
 	return &resumeViewInfo, nil

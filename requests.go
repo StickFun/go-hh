@@ -12,6 +12,7 @@ import (
 
 const (
 	BaseURL                        = "https://api.hh.ru"
+	EndpointToken                  = "/oauth/token"
 	EndpointMe                     = "/me"
 	EndpointResumesMine            = "/resumes/mine"
 	EndpointResumesStatus          = "/resumes/%s/status"

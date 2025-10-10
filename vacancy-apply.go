@@ -15,7 +15,7 @@ type Negotiation struct {
 	ID string
 }
 
-func (c *Client) PostNegotiations(ctx context.Context, message, resumeID, vacancyID string) (*Negotiation, error) {
+func (c *Client) ApplyVacancy(ctx context.Context, message, resumeID, vacancyID string) (*Negotiation, error) {
 	buffer := &bytes.Buffer{}
 	writer := multipart.NewWriter(buffer)
 

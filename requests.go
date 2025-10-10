@@ -19,6 +19,7 @@ const (
 	EndpointResumeSimilarVacancies = "/resumes/%s/similar_vacancies"
 	EndpointNegotiations           = "/negotiations"
 	EndpointDictionaries           = "/dictionaries"
+	EndpointVacancies              = "/vacancies"
 )
 
 type RequestFactory interface {
@@ -41,6 +42,22 @@ func (r *requestFactory) NewRequest(ctx context.Context, method, baseUrl, endpoi
 	}
 
 	return req, nil
+}
+
+func WithQueryParams(queryParams map[string]string) RequestOption {
+	return func(r *http.Request) {
+		if len(queryParams) == 0 {
+			return
+		}
+
+		q := r.URL.Query()
+
+		for k, v := range queryParams {
+			q.Set(k, v)
+		}
+
+		r.URL.RawQuery = q.Encode()
+	}
 }
 
 func WithHeader(key, value string) RequestOption {
